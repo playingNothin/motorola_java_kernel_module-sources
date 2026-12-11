@@ -1,0 +1,3 @@
+obj-m += focaltech_touch.o
+focaltech_touch-objs := focaltech_esdcheck.o focaltech_core.o focaltech_spi.o focaltech_ex_fun.o focaltech_ex_mode.o focaltech_gesture.o focaltech_flash.o focaltech_test.o focaltech_test_ini.o focaltech_test_ft8756.o focaltech_data.o
+ccflags-y := -DJOURNEY_FEATURE_SYSTEM_ENHANCED -DDEBUG -Wno-error=strict-prototypes -Wno-error=implicit-function-declaration

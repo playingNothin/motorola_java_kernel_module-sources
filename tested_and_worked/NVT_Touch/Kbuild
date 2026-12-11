@@ -1,0 +1,24 @@
+#
+# NVT_Touch.ko — Moto G20 (P352CE / XT2128-1), kernel 4.14.193-ab66-3, aarch64.
+# TELARIS F5.5 delivery — C source consolidation (Assembly-Exact reference).
+#
+# Canonical source set (stock CU set, from stock .ko FILE symbols / DWARF):
+#   nt36xxx.c, nt36xxx_mp_ctrlram.c, nt36xxx_ext_proc.c, nt36xxx_fw_update.c
+#
+# NOTE ON LINK (hybrid, matches the stock object layout):
+#   The four code TUs above are compiled from the manual C in this directory.
+#   The vendor data globals (module_name_global, IC_name_global, ...) and the
+#   module metadata (vermagic + __versions CRC table) come from the STOCK
+#   objects NVT_Touch_data.o / NVT_Touch_modinfo.o / NVT_Touch.mod.o
+#   (READ-ONLY, K2_OUT/modules/NVT_Touch/). The reproducible build is:
+#       _scripts/build_telaris_tu.sh  (per-TU, original kbuild CFLAGS, O=build/kernel-out)
+#       _scripts/link_telaris_ko.sh   (ld.lld -r partial + module.lds, stock data/modinfo/mod)
+#   A pure `make M=` external build additionally requires the stock data.o for
+#   the vendor globals; see reports/REPRODUCE.md.
+#
+ccflags-y += -DDEBUG
+
+obj-m := NVT_Touch.o
+NVT_Touch-y := nt36xxx.o nt36xxx_mp_ctrlram.o nt36xxx_ext_proc.o nt36xxx_fw_update.o
+# stock objects providing vendor data + modinfo/vermagic/__versions (read-only):
+# NVT_Touch-y += NVT_Touch_data.o NVT_Touch_modinfo.o   # (supplied by link_telaris_ko.sh)
