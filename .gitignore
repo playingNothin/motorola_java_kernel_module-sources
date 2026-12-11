@@ -1,0 +1,13 @@
+# kbuild intermediates (generated; embed local build-machine paths)
+*.o
+*.o.d
+*.cmd
+*.mod
+*.mod.c
+*.order
+Module.symvers
+.tmp_versions/
+.*.cmd
+.*.d
+# final module binaries are intentional release artifacts:
+# (allow the tracked mali_gondul.ko; do not ignore *.ko globally)
