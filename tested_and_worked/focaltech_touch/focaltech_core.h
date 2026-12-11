@@ -1,6 +1,6 @@
 /*
- * focaltech_core.h — K2 C_IMPLEMENTATION reconstructed header (core TU).
- * Struct layouts/offsets from stock DWARF (Motorola P352CE focaltech_core.h).
+ * focaltech_core.h — FocalTech touchscreen core header (Moto G20 / p352).
+ * Struct layouts/offsets match the stock module (Motorola P352CE).
  * Uses the SAME kernel headers as the stock build so type sizes/offsets match.
  */
 #ifndef __LINUX_FOCALTECH_CORE_H__

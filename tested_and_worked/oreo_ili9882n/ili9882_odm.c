@@ -2,10 +2,9 @@
  * ili9882_odm.c — Motorola P352CE ODM-specific functions for oreo_ili9882n.
  *
  * NOT present in the public ILITEK v3 TDDI source (MotorolaMobilityLLC/kernel-sprd).
- * Genuine Motorola ODM additions, reconstructed by hand from the APPROVED assembly
- * (K2_OUT/assembly/WP-OREO2, FULL_BINARY_IDENTICAL) with string literals resolved
- * from .rodata.str1.1 relocations of the reference object. No automatic conversion.
- * License: GPL (ILITEK / Motorola). See reports/PROVENANCE.md.
+ * Motorola ODM-specific additions (not in the public ILITEK v3 source):
+ * tp_selftest node and get_tp_fw_info, reconstructed from the stock module.
+ * License: GPL (ILITEK / Motorola).
  */
 #include "ili9882.h"
 

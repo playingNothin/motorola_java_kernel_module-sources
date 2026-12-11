@@ -1,7 +1,7 @@
 /*
- * focaltech_spi.c — K2 C_IMPLEMENTATION (manual reconstruction, function by function).
- * Reference: K2_OUT/modules/focaltech_touch/focaltech_touch_spi.S (ASSEMBLY_EXACT).
- * Toolchain: clang 11.0.2 r383902b, original kernel flags (scripts/build_tu.sh).
+ * focaltech_spi.c — FocalTech touchscreen driver (Moto G20 / p352).
+ * Reconstructed from the stock module; built with the kernel 4.14
+ * toolchain flags.
  */
 #include "focaltech_core.h"
 

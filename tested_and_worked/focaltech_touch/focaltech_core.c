@@ -1,10 +1,9 @@
 /*
- * focaltech_core.c — K2 C_IMPLEMENTATION (manual reconstruction, function by function).
- * Reference: K2_OUT/modules/focaltech_touch/focaltech_touch_core.S (ASSEMBLY_EXACT).
- * Toolchain: clang 11.0.2 r383902b, original kernel flags (scripts/build_tu.sh).
+ * focaltech_core.c — FocalTech touchscreen driver core (Moto G20 / p352).
+ * Reconstructed from the stock module; built with the kernel 4.14
+ * toolchain flags.
  * #line directives align __LINE__/__func__ to the stock DWARF decl_line so that
  * FTS_FUNC_EXIT() (__LINE__) and debug prints materialize the exact immediates.
- * Per-function evidence: C_IMPLEMENTATION_EVIDENCE.md.
  */
 #include "focaltech_core.h"
 

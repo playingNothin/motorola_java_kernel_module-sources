@@ -1,6 +1,5 @@
 /*
- * focaltech_test.c — TELARIS P2 reconstruction from stock assembly (REF .o)
- * + DWARF layouts (focaltech_test.h). Function-by-function byte-verified.
+ * focaltech_test.c — FocalTech touchscreen factory test (Moto G20 / p352).
  */
 #include "focaltech_test.h"
 #include <linux/vmalloc.h>

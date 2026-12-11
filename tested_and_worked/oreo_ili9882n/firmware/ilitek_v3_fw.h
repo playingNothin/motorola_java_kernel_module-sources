@@ -2,8 +2,8 @@
  * ILITEK Touch IC driver — firmware/paths header (Motorola P352CE oreo_ili9882n).
  * String table + public ILITEK v3 fw.h (kernel-sprd R-11-release-RON). CTPM_FW_*
  * arrays carry the exact bytes extracted from the stock oreo_ili9882n.ko .data
- * (DEF/HLT 127744B sha256 c5a32395..., 13x1B 0xFF; see TELARIS_FINAL_CLOSURE).
- * License: GPL (ILITEK / Motorola). See reports/PROVENANCE.md.
+ * (DEF/HLT firmware arrays extracted from the stock module .data).
+ * License: GPL (ILITEK / Motorola).
  */
 #ifndef __ILITEK_V3_FW_H
 #define __ILITEK_V3_FW_H

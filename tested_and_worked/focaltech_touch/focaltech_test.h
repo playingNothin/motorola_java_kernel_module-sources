@@ -1,7 +1,6 @@
 /*
- * focaltech_test.h — TELARIS P2 reconstruction (DWARF-verified layouts).
- * Stock header: focaltech_test/focaltech_test.h (DWARF decl).
- * Struct sizes/offsets from stock DWARF (.ko): fts_test 0xf50,
+ * focaltech_test.h — FocalTech touchscreen factory test header (Moto G20 / p352).
+ * Struct sizes/offsets (from the stock module): fts_test 0xf50,
  * fts_test_data 0x808, test_funcs 0x38, fts_test_node 0x14.
  */
 #ifndef __LINUX_FOCALTECH_TEST_H__

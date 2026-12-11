@@ -1,6 +1,6 @@
 /*
- * focaltech_data.c — TELARIS P3: data objects formerly in REF data.o,
- * reconstructed in C from DWARF/strings (no byte blobs).
+ * focaltech_data.c — FocalTech touchscreen data objects (Moto G20 / p352).
+ * Driver instance, id/dt tables and sysfs groups, defined in C.
  * Defines: fts_data, fts_ts_driver/id/dt_match, sysfs groups and their
  * attribute arrays (dev_attr_* objects themselves live in their TUs).
  */

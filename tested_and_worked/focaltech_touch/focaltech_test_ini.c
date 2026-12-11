@@ -1,6 +1,6 @@
 /*
- * focaltech_test_ini.c — TELARIS P2 reconstruction from stock assembly.
- * Helpers inlined in stock; DWARF ini_data 0x548 embedded in fts_test.
+ * focaltech_test_ini.c — FocalTech touchscreen INI test helpers (Moto G20 / p352).
+ * Helpers inlined in stock; ini_data 0x548 embedded in fts_test.
  */
 #include "focaltech_test.h"
 #include <linux/firmware.h>

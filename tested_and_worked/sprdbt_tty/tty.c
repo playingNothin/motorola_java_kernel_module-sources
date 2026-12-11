@@ -2,8 +2,7 @@
  * tty.c - Unisoc marlin tty driver (BT over WCN bus) - sprdbt_tty.ko
  *
  * Source reconstruction for the Moto G20 (p352) project, from the stock
- * sprdbt_tty.ko of RTAS31.68-66-3 (full DWARF + disassembly; evidence in
- * analysis/sprdbt_tty_baseline/).  This is the OLD WCN client generation:
+ * sprdbt_tty.ko of RTAS31.68-66-3.  This is the OLD WCN client generation:
  * per-transport mchn_ops (SDIO+PCIE), a coherent-DMA RX pool, reset-notifier
  * integration and an active mdbg assert.  Do NOT substitute the newer
  * ud710_bsp unified architecture (kept as tty.c.ud710-reference).

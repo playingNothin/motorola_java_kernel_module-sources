@@ -1,5 +1,5 @@
 /*
- * focaltech_test_ft8756.c - TELARIS P2 reconstruction from stock assembly.
+ * focaltech_test_ft8756.c - FocalTech FT8756 factory test (Moto G20 / p352).
  */
 #include "focaltech_test.h"
 

@@ -2280,4 +2280,4 @@ module_init(nvt_driver_init);
 MODULE_LICENSE("GPL");
 module_exit(nvt_driver_exit);
 
-/* MODULE_DESCRIPTION/MODULE_LICENSE live in NVT_Touch_modinfo.c (stock layout). */
+/* MODULE_LICENSE declared above. */
