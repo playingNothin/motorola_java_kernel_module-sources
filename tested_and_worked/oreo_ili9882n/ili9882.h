@@ -1003,15 +1003,11 @@ struct ilitek_ts_data {
 	struct pinctrl_state *pins_active;
 	struct pinctrl_state *pins_suspend;
 
-	/* F2.15: trailing RORS-only fields (tp_data_mode/edge_palm_para/esd_func_ctrl/knuckle/
+	/* Trailing fields (tp_data_mode/edge_palm_para/esd_func_ctrl/knuckle/
 	 * current_report_rate_mode/prox_face_mode/power_status/proxmity_face/eng_flow/
-	 * ignore_report/knuckle_roi_data) removed. Stock DWARF (ili9882.h:769 in
-	 * P352CE_Moto_DCC_Wave1_CFC) ends ilitek_ts_data at pins_suspend@944,
-	 * byte_size 0x3b8=952. Live CAND uses in REF-verified code were rewritten
-	 * to REF-proven fields (actual_tp_mode for MODE_STATUS; lpwg ctrl arg
-	 * unconditional in set_tp_data_len) or deleted where REF has no store
-	 * (tddi_init ignore_report, spi_probe trailing inits). Remaining uses are
-	 * in preprocessor-excluded blocks (#if 0 / ENABLE_EDGE_PALM_PARA=DISABLE /
+	 * ignore_report/knuckle_roi_data) are not present in the stock layout:
+	 * ilitek_ts_data ends at pins_suspend@944, byte_size 0x3b8=952. Remaining
+	 * uses are in preprocessor-excluded blocks (#if 0 / ENABLE_EDGE_PALM_PARA=DISABLE /
 	 * PROXIMITY_NULL / ROI undefined) or in NOREF-only report-rate/lcm-env
 	 * helpers, which are retained as compiled-out stubs below. */
 };

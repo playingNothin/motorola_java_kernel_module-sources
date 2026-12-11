@@ -3685,7 +3685,7 @@ int sprdwl_set_packet_offload(struct sprdwl_priv *priv, u8 vif_ctx_id,
 }
 
 
-/* ==== [M8] reconstructed from stock disasm + DWARF ==== */
+/* ==== WCN event handling ==== */
 
 /* stock cmdevt.c:1254 — abort an in-firmware scan */
 int sprdwl_abort_scan(struct sprdwl_priv *priv, u8 vif_ctxt_id)

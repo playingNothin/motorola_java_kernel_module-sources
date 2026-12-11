@@ -235,8 +235,8 @@ void fts_release_all_finger(void);
 
 #endif
 
-/* --- adopted ex_fun/flash compat (P1): register/driver macros from stock
- * focaltech_common.h/config (values verbatim) + cross-TU prototypes. --- */
+/* ex_fun/flash compat: register/driver macros (values from the stock
+ * focaltech_common.h/config) + cross-TU prototypes. */
 #define FTS_DRIVER_VERSION	"Focaltech V3.3 20201229"
 #define FILE_NAME_LENGTH	128
 #define FTS_REG_INT_CNT		0x8F

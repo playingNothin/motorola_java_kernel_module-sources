@@ -1,11 +1,9 @@
 /*
  * focaltech_spi.c — FocalTech touchscreen driver (Moto G20 / p352).
- * Reconstructed from the stock module; built with the kernel 4.14
- * toolchain flags.
  */
 #include "focaltech_core.h"
 
-/* fts_write_reg — DWARF decl_line 240 (focaltech_spi.c). C_ASM_EXACT target (104B). */
+/* fts_write_reg — DWARF decl_line 240 (focaltech_spi.c). */
 int fts_write_reg(u8 addr, u8 value)
 {
 	u8 writebuf[2];
@@ -15,7 +13,7 @@ int fts_write_reg(u8 addr, u8 value)
 	return fts_write(writebuf, 2);
 }
 
-/* fts_read_reg — DWARF decl_line 345 (focaltech_spi.c). C_ASM_EXACT target (108B). */
+/* fts_read_reg — DWARF decl_line 345 (focaltech_spi.c). */
 int fts_read_reg(u8 addr, u8 *value)
 {
 	u8 cmd[1];
@@ -257,7 +255,7 @@ static void fts_spi_buf_show(u8 *data, u32 len)
 	kfree(hexbuf);
 }
 
-/* fts_read — DWARF decl_line 249. C_ASM_SEMANTIC (1552/1636B): arg checks/
+/* fts_read — DWARF decl_line 249: arg checks/
  * buffers/6B header/spi_sync/3× retry/CRC16/compare/fts_spi_buf_show hex-dump.
  * 84B=codegen (ref reloads __func__ 83movk/66, inlines fts_spi_buf_show vs call). §SEMANTIC-19. */
 int fts_read(u8 *cmd, u32 cmdlen, u8 *data, u32 datalen)
@@ -297,7 +295,7 @@ int fts_read(u8 *cmd, u32 cmdlen, u8 *data, u32 datalen)
 	txbuf[1] = 0xa0; /* REF read header byte1 (F2.12 binary proof) */
 	txbuf[2] = datalen >> 8;
 	txbuf[3] = datalen;
-	/* REF copies no cmd payload into txbuf (F2.12 binary proof) */
+	/* No cmd payload is copied into txbuf. */
 	{
 		int retry;
 		ret = -EIO;
@@ -306,7 +304,7 @@ int fts_read(u8 *cmd, u32 cmdlen, u8 *data, u32 datalen)
 			u32 i;
 			ret = fts_spi_transfer(txbuf, rxbuf, len);
 			if (ret) {
-				/* helper already printed spi_sync fail (F2.12) */
+				/* helper already printed spi_sync fail */
 				FTS_DEBUG("data read(addr:%x) retry:%d", cmd[0], retry);
 				__const_udelay(644762);
 				continue;

@@ -151,7 +151,7 @@ static int ini_thr_print_incell(struct fts_test *tdata);
 static int ini_thr_mc_sc(struct fts_test *tdata);
 static int ini_thr_print_mc_sc(struct fts_test *tdata);
 
-/* ---- TELARIS F2.19: Phase D transcription (assembly-faithful) ---- */
+/* ---- INI threshold helpers ---- */
 static __attribute__((always_inline)) inline int thr_atoi(const char *str)
 {
 	int neg = 0;
@@ -304,8 +304,8 @@ static int noinline get_detail_threshold(const char *key_name, int is_prex,
 	return out_ret;
 }
 
-/* REF: fts_init_buffer(buffer, value, len, key_check, key_value, key_len)
- * inlined (DWARF decl 640). Observable behavior:
+/* fts_init_buffer(buffer, value, len, key_check, key_value, key_len),
+ * inlined in stock. Observable behavior:
  *  - !buffer -> printk buffer-is-null, return (no fill)
  *  - len < key_len -> printk total-len(len,key_len), return (no fill)
  *  - key_check && !key_value? handled at call sites via separate calls;
@@ -315,8 +315,8 @@ static int noinline get_detail_threshold(const char *key_name, int is_prex,
  *    the key region (i in [len-key_len, len)) caller passes key_value as
  *    the tail value via second fill in REF asm; here: if key_check,
  *    entries [len-key_len .. len) <- key_value when key_len in (0,len]
- *    and len>=key_len... DECODED sites disagree; see per-site notes in
- *    ini_init_test. Base helper implements null/len guards + uniform fill;
+ *    and len>=key_len (per-site notes in ini_init_test). Base helper
+ *    implements null/len guards + uniform fill;
  *    matrix tail fills done explicitly by callers.
  */
 static __attribute__((always_inline)) inline void fts_init_buffer(int *buffer, int value, int len,

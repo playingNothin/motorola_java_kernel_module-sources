@@ -1021,7 +1021,7 @@ int power(int base, int exponent)
 	return result;
 }
 
-/* [M6] reconstructed from stock disasm (size 76, pure math, no deps) */
+/* RTT helper (pure math, no dependencies) */
 unsigned long int_sqrt(unsigned long x)
 {
 	unsigned long b = 0x4000000000000000;

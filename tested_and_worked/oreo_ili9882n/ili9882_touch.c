@@ -820,7 +820,7 @@ out:
 	mutex_unlock(&ilits->debug_read_mutex);
 }
 #line 775 "ili9882_touch.c"
-#if 0 /* F2.12-cont: absent in P352CE REF (no symbol, no call in debug/ap modes) */
+#if 0 /* absent in the P352CE stock module (no symbol, no call in debug/ap modes) */
 static void ilitek_tddi_touch_customer_data_parsing(u8 *buf)
 {
 	int i = 0;
@@ -906,7 +906,7 @@ static void ilitek_tddi_touch_customer_data_parsing(u8 *buf)
 	}
 }
 #endif
-#line 859 "ili9882_touch.c" /* F2.12-cont: compensate #if0 wrapper (+2) */
+#line 859 "ili9882_touch.c" /* compensate #if0 wrapper (+2) */
 void ili_touch_press(u16 x, u16 y, u16 pressure, u16 id)
 {
 	ILI_DBG("Touch Press: id = %d, x = %d, y = %d, p = %d\n", id, x, y, pressure);

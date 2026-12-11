@@ -1,7 +1,5 @@
 /*
  * focaltech_core.c — FocalTech touchscreen driver core (Moto G20 / p352).
- * Reconstructed from the stock module; built with the kernel 4.14
- * toolchain flags.
  * #line directives align __LINE__/__func__ to the stock DWARF decl_line so that
  * FTS_FUNC_EXIT() (__LINE__) and debug prints materialize the exact immediates.
  */
@@ -14,7 +12,7 @@ char *module_name_global_focal = "unknown";
 extern char *lcd_name;
 
 #line 78 "focaltech_core.c"
-/* get_tp_fw_info — DWARF decl_line 78. C_ASM_EXACT (116B). */
+/* get_tp_fw_info — DWARF decl_line 78. */
 int get_tp_fw_info(char *buf)
 {
 	return sprintf(buf, "%s-%s-%s-V%02x", module_name_global, "P352",
@@ -22,7 +20,7 @@ int get_tp_fw_info(char *buf)
 }
 
 #line 95 "focaltech_core.c"
-/* fts_check_cid — DWARF decl_line 95. C_ASM_EXACT (164B). */
+/* fts_check_cid — DWARF decl_line 95. */
 #define FTS_CID_NOMATCH (-61)
 int fts_check_cid(struct fts_ts_data *ts_data, u8 id_h)
 {

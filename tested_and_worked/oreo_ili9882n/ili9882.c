@@ -825,8 +825,7 @@ int ili_report_handler(void)
 	u8 *trdata = NULL;
 	int rlen = 0;
 	int tmp = debug_en;
-	/* F2.12-cont item3: reconstructed from REF assembly (P352CE SPI variant).
-	 * Differences vs RORS base: no boot test, irq_after_recovery cleared on
+	/* P352CE SPI variant: no boot test, irq_after_recovery cleared on
 	 * ignore, wq ESD/BAT cancel blocks inlined at entry, SPI-recovery via
 	 * ili_spi_recovery()/ges_recover() function pointer, no I2C default path. */
 	if (!ilits->report || atomic_read(&ilits->tp_reset) ||

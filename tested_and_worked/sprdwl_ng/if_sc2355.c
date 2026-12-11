@@ -1995,7 +1995,7 @@ int sprdwl_dis_flush_txlist(struct sprdwl_intf *intf, u8 lut_index)
 	return 0;
 }
 
-/* ==== [M6] reconstructed from stock disasm ==== */
+/* ==== SC2355 interface ==== */
 
 /* [PROVEN] stock size 56: frees the PCIE TX DMA buffer tracked at
  * intf->pcie_dma (offsets 0x138/0x140/0x148 in the sprdwl_intf struct).

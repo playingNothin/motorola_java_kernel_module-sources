@@ -1529,7 +1529,7 @@ static __attribute__((used)) void nvt_esd_check_func(struct work_struct *work)
 Create Device Node (Proc Entry)
 *******************************************************/
 #if NVT_TOUCH_PROC
-/* NVT_proc_entry/DEVICE_NAME defined at top (P0) */
+/* NVT_proc_entry/DEVICE_NAME defined at top */
 
 /*******************************************************
 Description:

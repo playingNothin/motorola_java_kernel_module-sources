@@ -1,7 +1,5 @@
 /*
  * focaltech_esdcheck.c — FocalTech touchscreen driver (Moto G20 / p352).
- * Reconstructed from the stock module; built with the kernel 4.14
- * toolchain flags.
  */
 #include "focaltech_core.h"
 #include <linux/sysfs.h>
@@ -205,7 +203,7 @@ static __attribute__((always_inline)) inline int fts_esdcheck_tp_reset(struct ft
 	       "fts_esdcheck_tp_reset",
 	       *(u32 *)(fts_esdcheck_data + 8),
 	       *(u32 *)(fts_esdcheck_data + 12),
-	       *(u32 *)(fts_esdcheck_data + 4)); /* REF stats (F2.12) */
+	       *(u32 *)(fts_esdcheck_data + 4)); /* stock stats */
 	FTS_FUNC_ENTER();
 	fts_esdcheck_data[2] = 0;
 	*(u32 *)(fts_esdcheck_data + 4) += 1;
@@ -297,7 +295,7 @@ static __attribute__((always_inline)) inline void esdcheck_algorithm(struct fts_
 	}
 	ret = fts_read_reg(0, &val);
 	if (ret < 0) {
-		/* REF: counter++ then FALLTHROUGH to get_chip_id (no return) (F2.12) */
+		/* counter++ then fall through to get_chip_id (no return) */
 		*(u32 *)(st + 8) += 1;
 	} else if (val & 0x70) {
 		printk("[FTS_TS]%s:not in work mode(%x), no check esd\n",

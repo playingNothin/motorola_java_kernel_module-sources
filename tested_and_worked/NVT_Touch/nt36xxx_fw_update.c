@@ -364,7 +364,7 @@ request_fail:
 }
 
 #if NVT_DUMP_PARTITION
-/* P0: dump block disabled (NVT_DUMP_PARTITION==0); kept in .bak reference */
+/* Dump block disabled (NVT_DUMP_PARTITION==0). */
 #endif /* NVT_DUMP_PARTITION */
 
 /*******************************************************

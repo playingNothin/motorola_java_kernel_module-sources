@@ -20,15 +20,9 @@ ssize_t touchscreen_vendor_show(struct device *dev,
 }
 
 /*
- * tp_selftest_show — faithful reconstruction from REF .text (148B? no, 348B):
- *   ILI_INFO("Run MP test with LCM on\n")            [__LINE__=391]
- *   esd_spi = ilits->wq_esd_ctrl; esd_i2c = ilits->wq_bat_ctrl;  (lock AFTER reads in REF?)
- *   REF order: printk, mutex_lock, wq_ctrl(WQ_ESD,OFF) if esd_spi, wq_ctrl(WQ_BAT,OFF) if esd_i2c,
- *              ret=ili_mp_test_handler(NULL,1),
- *              ILI_INFO("MP TEST %s, Error code = %d\n", ret<0?"FAIL":"PASS", ret)  [__LINE__=401, strings PASS/FAIL]
- *              snprintf(buf,4096,"%s\n", ret<0?"FAILED":"PASS")
- *              if(esd_spi) wq_ctrl(WQ_ESD,ENABLE); if(esd_i2c) wq_ctrl(WQ_BAT,ENABLE);
- *              mutex_unlock; return ret.   NOTE: REF word196: movz w0,#0 then cmp w0? (ret<0 check via cmp w0,#0 at word184: 7100001f cmp w0,#0; csel/cset) — ret in w0.
+ * tp_selftest_show: run MP test with LCM on; disable ESD/BAT workqueues
+ * during the test, run ili_mp_test_handler(), report PASS/FAIL, then
+ * re-enable the workqueues and return the handler result.
  */
 ssize_t tp_selftest_show(struct device *dev,
 			 struct device_attribute *attr, char *buf)

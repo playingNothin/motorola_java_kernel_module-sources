@@ -1,7 +1,5 @@
 /*
  * focaltech_ex_mode.c — FocalTech touchscreen driver (Moto G20 / p352).
- * Reconstructed from the stock module; built with the kernel 4.14
- * toolchain flags.
  */
 #include "focaltech_core.h"
 #include <linux/sysfs.h>
@@ -121,21 +119,16 @@ ssize_t fts_charger_mode_show(struct device *dev, struct device_attribute *attr,
 }
 
 /*
- * Mode stores — reference: focaltech_touch_ex_mode.S (glove 344B, cover 344B,
- * charger 344B). Real operations reproduced 1:1 (buffer[0]=='1'/'0' gate;
+ * Mode stores (glove/cover/charger): buffer[0]=='1'/'0' gate;
  * guard on current mode flag; FTS_DEBUG enter/exit; fts_write_reg(reg,1/0);
  * on failure FTS_ERROR "MODE_* switch to %d fail"; on success set/clear flag;
  * trailing FTS_DEBUG "glove/cover/charger mode:%d"; return count).
  *
- * C_ASM_SEMANTIC (not C_ASM_EXACT): the reference error-path printk carries
- * __func__="fts_ex_mode_switch" (a helper inlined into the store in the
- * original), while the normal enter/exit debug carries __func__=the store
- * name. Reproducing the error __func__ byte-exactly would require a helper
- * named fts_ex_mode_switch that performs ONLY the single-mode write — which
- * collides with the EXACT 3-mode fts_ex_mode_switch inlined into
- * fts_ex_mode_recovery. All operations/operands/immediates/control-flow are
- * identical; only that one __func__ string pointer in the error printk
- * differs. See EVIDENCE §SEMANTIC-ex_mode-store.
+ * Note: the error-path printk carries __func__="fts_ex_mode_switch"
+ * (a helper inlined into the store in the original), while the normal
+ * enter/exit debug carries __func__=the store name. All operations,
+ * operands and control flow are identical; only that one __func__ string
+ * pointer in the error printk differs.
  */
 #line 183 "focaltech_ex_mode.c"
 ssize_t fts_glove_mode_store(struct device *dev, struct device_attribute *attr,
@@ -226,8 +219,7 @@ ssize_t fts_charger_mode_store(struct device *dev, struct device_attribute *attr
 			}
 		}
 	}
-	/* C-Exact quirk: the reference charger store's final debug reads offset
-	 * 477 (glove_mode), not 479 (charger_mode) — reproduced to match asm. */
+	/* Quirk: the final debug reads glove_mode (offset 477), matching stock. */
 	FTS_DEBUG("charger mode:%d", ts_data->glove_mode);
 	return count;
 }

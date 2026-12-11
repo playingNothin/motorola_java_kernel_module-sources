@@ -1,7 +1,5 @@
 /*
  * focaltech_gesture.c — FocalTech touchscreen driver (Moto G20 / p352).
- * Reconstructed from the stock module; built with the kernel 4.14
- * toolchain flags.
  */
 #include "focaltech_core.h"
 #include <linux/sysfs.h>
@@ -62,7 +60,7 @@ int fts_gesture_suspend(struct fts_ts_data *ts_data)
 }
 
 #line 165 "focaltech_gesture.c"
-/* fts_gesture_buf_store — DWARF decl_line 165. C_ASM_EXACT target (8B, mov x0,#-1). */
+/* fts_gesture_buf_store — DWARF decl_line 165. */
 ssize_t fts_gesture_buf_store(void)
 {
 	return -1;
@@ -232,7 +230,7 @@ ssize_t fts_gesture_buf_show(struct device *dev, struct device_attribute *attr, 
 	return off;
 }
 
-/* Inlined helper: REF emits its gid printk in main flow before switch (F2.12);
+/* Inlined helper: emits its gid printk in main flow before switch;
  * helper itself only sends events. */
 static void fts_gesture_report(struct input_dev *input_dev, int key)
 {
@@ -270,7 +268,7 @@ int fts_gesture_readdata(struct fts_ts_data *ts_data, u8 *data)
 	fts_gesture_data[1] = buf[3];
 	FTS_DEBUG("gesture_id=%d, point_num=%d", fts_gesture_data[0],
 		  fts_gesture_data[1]);
-	/* REF packing (F2.12 binary proof): gd[2..13] from buf[4,8,12,16,20,24] pairs,
+	/* Packing: gd[2..13] from buf[4,8,12,16,20,24] pairs,
 	 * gd[14..25] from buf[6,10,14,18,22,26] pairs. */
 	for (i = 0; i < 6; i++) {
 		*(u16 *)(fts_gesture_data + 2 + 2 * i) =

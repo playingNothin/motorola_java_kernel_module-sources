@@ -753,7 +753,7 @@ MODULE_DESCRIPTION("Spreadtrum Wireless LAN Driver");
 MODULE_AUTHOR("Spreadtrum WCN Division");
 MODULE_LICENSE("GPL");
 
-/* ==== [M6] reconstructed from stock disasm ==== */
+/* ==== SC2355 core ==== */
 
 /* [PROVEN] stock global (DWARF) */
 unsigned int g_max_fw_tx_dscr;
