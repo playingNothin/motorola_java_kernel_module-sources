@@ -1,0 +1,6 @@
+# vdsp_sipc.ko - K2 C_IMPLEMENTATION full-module build (genuine Cadence uipc/sipc
+# sources, P352CE variant corrections; DWARF-anchored types). Original toolchain.
+obj-m += vdsp_sipc.o
+vdsp_sipc-objs := vdsp_smem_interface.o vdsp_smsg.o vdsp_sipc_drv.o
+ccflags-y := -I$(src)/Cadence/uipc/sipc/inc -I$(src)/Cadence/xrp \
+             -I$(src)/Cadence/common -I$(srctree)/drivers/staging/android/uapi

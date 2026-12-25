@@ -1,0 +1,14 @@
+# stmvl53l0.ko — C reconstruction (K2 C_IMPLEMENTATION).
+# Unisoc UMS512 (Moto G20), kernel 4.14.193-ab66-3, aarch64.
+# Sources = genuine upstream ST VL53L0 ToF v1.0.5 (ud710_bsp/.../input/misc/vl53L0),
+# the same original source named in every approved .S FILE symbol.
+# Object names follow the source basenames (FILE symbols match stock exactly);
+# link order mirrors the approved reference (K2_OUT/modules/stmvl53l0/Kbuild),
+# which equals the stock .text group order.
+obj-m += stmvl53l0.o
+stmvl53l0-objs := stmvl53l0_module-i2c.o stmvl53l0_module.o \
+	vl53l0_api_histogram.o vl53l0_api_core.o vl53l0_platform.o \
+	vl53l0_api_calibration.o vl53l0_port_i2c.o vl53l0_api_ranging.o \
+	vl53l0_api_strings.o vl53l0_i2c_platform.o vl53l0_api.o
+ccflags-y += -DDEBUG
+ccflags-y += -I$(src)/inc

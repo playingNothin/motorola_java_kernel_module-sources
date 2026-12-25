@@ -1,0 +1,10 @@
+# K2 C_IMPLEMENTATION: microarray_fp (Unisoc UMS512, kernel 4.14.193-ab66-3)
+# Two-TU manual C reconstruction of the approved Assembly reference
+# K2_OUT/modules/microarray_fp/*.S, linked in the stock object order
+# (x86_settings.o first, then madev_tee.o — reproduces the stock .text/.data/
+# .bss section order and keeps the cross-TU calls the stock binary preserves).
+# -DDEBUG: the stock binary emits real printk at the pr_debug() sites
+# (CONFIG_DYNAMIC_DEBUG is off), so DEBUG was defined for the original C build.
+obj-m += microarray_fp.o
+microarray_fp-objs := x86_settings.o madev_tee.o
+ccflags-y += -DDEBUG

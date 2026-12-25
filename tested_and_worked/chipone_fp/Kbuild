@@ -1,0 +1,4 @@
+# K2 C_IMPLEMENTATION build: single-TU C reconstruction of chipone_fp
+obj-m += chipone_fp.o
+chipone_fp-objs := chipone_fp_core.o
+ccflags-y += -DDEBUG -DFPSENSOR_USE_QCOM_POWER_GPIO

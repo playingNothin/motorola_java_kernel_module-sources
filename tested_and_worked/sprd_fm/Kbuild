@@ -1,0 +1,5 @@
+# sprd_fm.ko - C reconstruction from MotorolaMobilityLLC/kernel-modules-wcn
+# commit f055602da1c0b40a7809002a8ca34d57214c00af (ROQ / P352CE generation), fm/driver/fm_sdio
+obj-m += sprd_fm.o
+sprd_fm-y := fmdrv_main.o fmdrv_ops.o fmdrv_rds_parser.o fm_rf_marlin3.o
+ccflags-y += -DDEBUG

@@ -1,0 +1,6 @@
+# tcs3430.ko - C reconstruction (K2 C_IMPLEMENTATION pilot)
+# Single translation unit (matches upstream stock build: tcs3430.c only,
+# CONFIG_SENSORS_TCS3430_WITH_LUX_CCT off). Object order/layout is irrelevant
+# for per-function equivalence; the full .ko ABI is validated separately.
+obj-m += tcs3430.o
+ccflags-y += -DDEBUG

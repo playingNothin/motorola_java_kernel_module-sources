@@ -1,0 +1,3 @@
+obj-m := fpc_fp.o
+fpc_fp-y := fpc1020.o
+ccflags-y += -I$(src)
