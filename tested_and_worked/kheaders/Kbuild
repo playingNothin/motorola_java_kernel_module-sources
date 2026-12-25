@@ -1,0 +1,5 @@
+# kheaders.ko — K2 C_IMPLEMENTATION (manual C, single original TU).
+# Reference: K2_OUT/assembly/WP-VENDOR-C/kheaders/*.S (ASSEMBLY_EXACT vs stock 72e030c3).
+# Module name == source basename (kheaders) so obj-m += kheaders.o builds the
+# module metadata (__versions/modinfo/.init.text/.exit.text) correctly.
+obj-m += kheaders.o

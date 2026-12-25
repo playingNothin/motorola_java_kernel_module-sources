@@ -1,0 +1,14 @@
+# incrementalfs.ko - Unisoc UMS512 incremental FS (Moto G20, kernel 4.14.193-ab66-3)
+# K2 C_IMPLEMENTATION - C manual reconstruction reconciled function-by-function
+# against approved assembly (K2_OUT/assembly/WP-VENDOR-C/incrementalfs/*.S, 88/88).
+# Object order reproduces the stock Makefile CU link order
+# (data_mgmt, format, integrity, main, vfs) == approved assembly order, so that
+# PC-relative adrp/add page offsets resolve identically to the stock .ko.
+ccflags-y += -I$(src)
+obj-m += incrementalfs.o
+incrementalfs-y := \
+	data_mgmt.o \
+	format.o \
+	integrity.o \
+	main.o \
+	vfs.o
