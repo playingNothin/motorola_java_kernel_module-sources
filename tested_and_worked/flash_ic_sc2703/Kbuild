@@ -1,0 +1,7 @@
+# flash_ic_sc2703.ko — K2 C_IMPLEMENTATION (manual C, single original TU).
+# Reference: K2_OUT/modules/flash_ic_sc2703/{flash_ic_sc2703_core,flash_ic_sc2703_ops}.S
+# (ASSEMBLY_EXACT / FULL_BINARY_IDENTICAL vs stock 549b045a).
+# Source basename flash_ic_sc2703_drv.c; composite name flash_ic_sc2703.o so kbuild
+# links the module metadata (__versions/modinfo/.init.text/.exit.text) correctly.
+obj-m += flash_ic_sc2703.o
+flash_ic_sc2703-objs := flash_ic_sc2703_drv.o

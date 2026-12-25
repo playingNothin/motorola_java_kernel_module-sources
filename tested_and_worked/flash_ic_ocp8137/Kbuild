@@ -1,0 +1,7 @@
+# flash_ic_ocp8137.ko — K2 C_IMPLEMENTATION (manual C, single original TU).
+# Reference: K2_OUT/modules/flash_ic_ocp8137/*.S (ASSEMBLY_EXACT vs stock 2be4d257).
+# Source basename flash_ic_ocp8137_drv.c matches stock STT_FILE; composite name
+# flash_ic_ocp8137.o differs from the source object so kbuild links the module
+# metadata (__versions/modinfo/.init.text/.exit.text) correctly.
+obj-m += flash_ic_ocp8137.o
+flash_ic_ocp8137-objs := flash_ic_ocp8137_drv.o
